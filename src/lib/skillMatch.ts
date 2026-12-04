@@ -17,16 +17,16 @@ export const skillTerms: Record<string, string[]> = {
 	]
 };
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 // Case-insensitive, whole-word, longest term first (so "React-Table" beats "React"),
 // and a space in a term matches any run of whitespace (text wraps across lines).
 export function buildMatcher(skill: string): RegExp {
 	const terms = [...new Set([skill, ...(skillTerms[skill] ?? [])].map((t) => t.toLowerCase()))];
 	const alternatives = terms
-		.sort((a, b) => b.length - a.length)
-		.map((t) => escape(t).replace(/ /g, '\\s+'));
-	return new RegExp(`(?<!\\w)(?:${alternatives.join('|')})(?!\\w)`, 'gi');
+		.toSorted((a, b) => b.length - a.length)
+		.map((t) => escape(t).replaceAll(' ', String.raw`\s+`));
+	return new RegExp(String.raw`(?<!\w)(?:${alternatives.join('|')})(?!\w)`, 'gi');
 }
 
 // Index of the first text that contains a match, or -1.

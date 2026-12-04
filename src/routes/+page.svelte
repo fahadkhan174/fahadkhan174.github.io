@@ -6,15 +6,23 @@
 	import LinkedIn from '@/lib/components/LinkedIn.svelte';
 </script>
 
+<svelte:head>
+	<title>Fahad | Full Stack Engineer</title>
+	<meta
+		name="description"
+		content="Fahad, Full Stack Engineer at IBM building user-centric products with Java, Spring Boot, JavaScript and React."
+	/>
+</svelte:head>
+
 <div class="bg-background dark:bg-gray-900 dark:text-white">
 	<nav
 		id="nav"
 		class="bg-background fixed top-0 z-10 flex w-full items-center justify-center gap-8 p-4 sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900"
 	>
-		<a href="#about" class="hover:underline">About</a>
-		<a href="#skills" class="hover:underline">Skills</a>
-		<a href="#experience" class="hover:underline">Experience</a>
-		<a href="#contacts" class="hover:underline">Contacts</a>
+		<a href="#about" class="py-3 hover:underline">About</a>
+		<a href="#skills" class="py-3 hover:underline">Skills</a>
+		<a href="#experience" class="py-3 hover:underline">Experience</a>
+		<a href="#contacts" class="py-3 hover:underline">Contacts</a>
 	</nav>
 
 	<section id="about" class="flex h-screen w-full flex-col justify-center p-4 md:px-36">
@@ -27,7 +35,7 @@
 				</div>
 			</div>
 			<div>
-				<h1 class="mb-3 mt-3 text-2xl sm:text-4xl">Top Skills</h1>
+				<h2 class="mb-3 mt-3 text-2xl sm:text-4xl">Top Skills</h2>
 				<p class="sm:text-2xl">Java • SpringBoot • JavaScript • ReactJS</p>
 			</div>
 		</div>
@@ -35,7 +43,7 @@
 
 	<!-- Skills -->
 	<section id="skills" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
-		<h1 class="mb-4 text-2xl underline sm:text-4xl">Skills</h1>
+		<h2 class="mb-4 text-2xl underline sm:text-4xl">Skills</h2>
 		<div class="flex flex-wrap gap-3">
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
 				<div class="font-jetbrains mb-4 text-xl">Languages</div>
@@ -104,7 +112,7 @@
 
 	<!-- Experience -->
 	<section id="experience" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
-		<h1 class="mb-4 text-2xl underline sm:text-4xl">Experience</h1>
+		<h2 class="mb-4 text-2xl underline sm:text-4xl">Experience</h2>
 		<div>
 			<ol class="relative border-s dark:border-gray-700 dark:text-white">
 				<li class="ms-6 mb-10">
@@ -302,15 +310,15 @@
 
 	<!-- Contacts -->
 	<section id="contacts" class="flex h-50 w-full flex-col gap-4 p-4 md:px-36">
-		<h1 class="mb-4 text-2xl underline sm:text-4xl">Contacts</h1>
+		<h2 class="mb-4 text-2xl underline sm:text-4xl">Contacts</h2>
 		<div class="flex flex-wrap gap-3">
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
 				<span class="group">
 					<a
 						href="mailto:fahadkhan174@gmail.com"
-						class="group-hover:text-blue-500"
+						class="inline-block p-2 group-hover:text-blue-500"
+						aria-label="Email"
 						referrerpolicy="no-referrer"
-						target="_blank"
 					>
 						<Envelope classes="h-10 w-10 inline fill-current" />
 					</a>
@@ -320,7 +328,8 @@
 				<span class="group">
 					<a
 						href="https://github.com/fahadkhan174"
-						class="group-hover:text-gray-500"
+						class="inline-block p-2 group-hover:text-gray-500"
+						aria-label="GitHub"
 						referrerpolicy="no-referrer"
 						target="_blank"
 					>
@@ -332,7 +341,8 @@
 				<span class="group">
 					<a
 						href="https://www.linkedin.com/in/mohd-fahad-123205101/"
-						class="group-hover:text-twitter"
+						class="inline-block p-2 group-hover:text-twitter"
+						aria-label="LinkedIn"
 						referrerpolicy="no-referrer"
 						target="_blank"
 					>
@@ -344,7 +354,8 @@
 				<span class="group">
 					<a
 						href="https://instagram.com/fahad_clicks_"
-						class="group-hover:text-instagram"
+						class="inline-block p-2 group-hover:text-instagram"
+						aria-label="Instagram"
 						referrerpolicy="no-referrer"
 						target="_blank"
 					>

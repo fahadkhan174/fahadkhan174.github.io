@@ -7,7 +7,7 @@
 <style>
 	.loader {
 		position: absolute;
-		top: calc(50% - 15rem);
+		top: calc(50% - 7rem);
 		left: calc(100% - 20rem);
 		width: 12rem;
 		height: 12rem;

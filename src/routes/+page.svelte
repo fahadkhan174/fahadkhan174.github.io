@@ -215,7 +215,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Mar-2026 To Present</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Java, Springboot, Cassandra, Redis, Apache POI
+						<span class="font-bold italic">Tech: </span>Java, Springboot, Cassandra, Redis, Apache POI
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
@@ -261,7 +261,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Nov-2023 To Dec-2025</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Springboot, Cloudant, IBM DB2, Node, Apache POI,
+						<span class="font-bold italic">Tech: </span>Java, Springboot, Cloudant, IBM DB2, Node, Apache POI,
 						IBM COS SDK
 					</p>
 					<div class="ml-4">
@@ -309,7 +309,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Dec-2022 To Nov-2023</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Springboot, Vertx, Couchbase
+						<span class="font-bold italic">Tech: </span>Springboot, Vertx, Couchbase
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
@@ -375,7 +375,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Jan-2020 To Feb-2022</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> ReactJS, MUI, Redux Thunk
+						<span class="font-bold italic">Tech: </span>ReactJS, MUI, Redux Thunk
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
@@ -402,7 +402,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Jan-2019 To Dec-2020</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Redux, React Bootstrap, React-Table
+						<span class="font-bold italic">Tech: </span>Redux, React Bootstrap, React-Table
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
@@ -428,7 +428,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Sep-2017 To Dec-2018</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Springboot, MongoDB
+						<span class="font-bold italic">Tech: </span>Springboot, MongoDB
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
@@ -453,7 +453,7 @@
 					</h3>
 					<p class="mb-1 text-sm opacity-70 sm:text-base">Aug-2016 To Aug-2017</p>
 					<p class="mb-1 text-base sm:text-xl">
-						<span class="font-bold italic">Tech:</span> Java, Documentum
+						<span class="font-bold italic">Tech: </span>Java, Documentum
 					</p>
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">

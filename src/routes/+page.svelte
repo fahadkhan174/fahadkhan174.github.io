@@ -14,7 +14,7 @@
 	/>
 </svelte:head>
 
-<div class="bg-background dark:bg-gray-900 dark:text-white">
+<div class="bg-background text-ink dark:bg-gray-900 dark:text-white">
 	<nav
 		id="nav"
 		class="bg-background fixed top-0 z-10 flex w-full items-center justify-center gap-8 p-4 sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900"
@@ -26,18 +26,25 @@
 	</nav>
 
 	<section id="about" class="flex h-screen w-full flex-col justify-center p-4 md:px-36">
-		<div>
-			<div class="mb-4">
-				<h1 class="mb-3 text-4xl sm:text-6xl">Hi, I'm Fahad.</h1>
-				<div class="sm:text-2xl">
-					<p>Full Stack Engineer who develops user centric products.</p>
-					<p>Currently working with <span class="font-bold"> IBM⚡</span></p>
-				</div>
-			</div>
-			<div>
-				<h2 class="mt-3 mb-3 text-2xl sm:text-4xl">Top Skills</h2>
-				<p class="sm:text-2xl">Java • SpringBoot • JavaScript • ReactJS</p>
-			</div>
+		<div class="max-w-3xl">
+			<h1 class="mb-4 text-5xl leading-[1.02] font-medium tracking-tight sm:text-7xl">
+				Hi, I'm Fahad.
+			</h1>
+			<p class="max-w-2xl text-lg sm:text-2xl">
+				Full Stack Engineer who develops user centric products.
+			</p>
+			<p class="mb-6 max-w-xl text-lg sm:text-2xl dark:text-gray-300">
+				Currently working with <span class="font-bold">IBM⚡</span>
+			</p>
+			<ul class="mb-8 flex flex-wrap gap-2" aria-label="Top skills">
+				{#each ['Java', 'SpringBoot', 'JavaScript', 'ReactJS'] as skill (skill)}
+					<li
+						class="cursor-default rounded-full border border-current/25 px-4 py-1.5 text-sm sm:text-base dark:border-gray-600"
+					>
+						{skill}
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</section>
 
@@ -45,7 +52,7 @@
 	<section id="skills" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
 		<h2 class="mb-4 text-2xl underline sm:text-4xl">Skills</h2>
 		<div class="flex flex-wrap gap-3">
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Languages</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -54,7 +61,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Frameworks</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -64,7 +71,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Databases</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -75,7 +82,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Client Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -85,7 +92,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Server Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -96,7 +103,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
+			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Tools & Agents</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -116,7 +123,7 @@
 		<div>
 			<ol class="relative border-s dark:border-gray-700 dark:text-white">
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-fuchsia-500">•</span>
@@ -164,7 +171,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -201,7 +208,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -230,7 +237,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -257,7 +264,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -283,7 +290,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -306,7 +313,7 @@
 					</div>
 				</li>
 				<li
-					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>

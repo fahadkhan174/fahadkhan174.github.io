@@ -19,10 +19,10 @@
 		id="nav"
 		class="bg-background fixed top-0 z-10 flex w-full items-center justify-center gap-8 p-4 sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900"
 	>
-		<a href="#about" class="py-3 hover:underline">About</a>
-		<a href="#skills" class="py-3 hover:underline">Skills</a>
-		<a href="#experience" class="py-3 hover:underline">Experience</a>
-		<a href="#contacts" class="py-3 hover:underline">Contacts</a>
+		<a href="#about" class="hover:underline">About</a>
+		<a href="#skills" class="hover:underline">Skills</a>
+		<a href="#experience" class="hover:underline">Experience</a>
+		<a href="#contacts" class="hover:underline">Contacts</a>
 	</nav>
 
 	<section id="about" class="flex h-screen w-full flex-col justify-center p-4 md:px-36">
@@ -35,7 +35,7 @@
 				</div>
 			</div>
 			<div>
-				<h2 class="mb-3 mt-3 text-2xl sm:text-4xl">Top Skills</h2>
+				<h2 class="mt-3 mb-3 text-2xl sm:text-4xl">Top Skills</h2>
 				<p class="sm:text-2xl">Java • SpringBoot • JavaScript • ReactJS</p>
 			</div>
 		</div>
@@ -46,7 +46,7 @@
 		<h2 class="mb-4 text-2xl underline sm:text-4xl">Skills</h2>
 		<div class="flex flex-wrap gap-3">
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Languages</div>
+				<div class="mb-4 text-xl">Languages</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>Java</li>
@@ -55,7 +55,7 @@
 				</div>
 			</div>
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Frameworks</div>
+				<div class="mb-4 text-xl">Frameworks</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>SpringBoot</li>
@@ -65,7 +65,7 @@
 				</div>
 			</div>
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Databases</div>
+				<div class="mb-4 text-xl">Databases</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>MongoDB</li>
@@ -76,7 +76,7 @@
 				</div>
 			</div>
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Client Side Tech.</div>
+				<div class="mb-4 text-xl">Client Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>HTML, CSS</li>
@@ -86,7 +86,7 @@
 				</div>
 			</div>
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Server Side Tech.</div>
+				<div class="mb-4 text-xl">Server Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>Maven, Gradle</li>
@@ -97,7 +97,7 @@
 				</div>
 			</div>
 			<div class="bg-divBg min-w-2/5 flex-auto rounded-xl p-4 text-white md:min-w-1/4">
-				<div class="font-jetbrains mb-4 text-xl">Tools & Agents</div>
+				<div class="mb-4 text-xl">Tools & Agents</div>
 				<div>
 					<ul class="ml-4 list-disc">
 						<li>IDEA, Eclipse</li>
@@ -115,12 +115,17 @@
 		<h2 class="mb-4 text-2xl underline sm:text-4xl">Experience</h2>
 		<div>
 			<ol class="relative border-s dark:border-gray-700 dark:text-white">
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-fuchsia-500">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">IBM, (IBM Italy) (Nov-2023 To present)</h3>
-					<p class="mb-1 text-xl">
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Application Developer | IBM <span class="font-normal italic">(IBM Italy)</span>
+					</h3>
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Nov-2023 To Present</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Springboot, Cloudant, IBM DB2, Node, Apache POI,
 						IBM COS SDK
 					</p>
@@ -158,12 +163,17 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">IBM (AMEX) (Dec-2022 To Nov-2023)</h3>
-					<p class="mb-1 text-xl">
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Application Developer | IBM <span class="font-normal italic">(AMEX)</span>
+					</h3>
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Dec-2022 To Nov-2023</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Springboot, Vertx, Couchbase
 					</p>
 					<div class="ml-4">
@@ -190,12 +200,17 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">TCS (Microsoft) (Apr-2022 To Aug-2022)</h3>
-					<p class="mb-1 text-xl">
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						IT Analyst | TCS <span class="font-normal italic">(Microsoft)</span>
+					</h3>
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Apr-2022 To Aug-2022</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Springboot, Couchbase, ReactJS
 					</p>
 					<div class="ml-4">
@@ -214,14 +229,17 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">
-						TCS (Motorola Solutions Enterprise) (Jan-2020 To Feb-2022)
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						IT Analyst | TCS <span class="font-normal italic">(Motorola Solutions Enterprise)</span>
 					</h3>
-					<p class="mb-1 text-xl">
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Jan-2020 To Feb-2022</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> ReactJS, MUI, Redux Thunk
 					</p>
 					<div class="ml-4">
@@ -238,14 +256,17 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">
-						TCS (Royal Bank of Scotland) (Jan-2019 To Dec-2020)
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Systems Engineer | TCS <span class="font-normal italic">(Royal Bank of Scotland)</span>
 					</h3>
-					<p class="mb-1 text-xl">
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Jan-2019 To Dec-2020</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Redux, React Bootstrap, React-Table
 					</p>
 					<div class="ml-4">
@@ -261,14 +282,17 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">
-						TCS (Astellas Pharma) (Sep-2017 To Dec-2018)
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Systems Engineer | TCS <span class="font-normal italic">(Astellas Pharma)</span>
 					</h3>
-					<p class="mb-1 text-xl">
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Sep-2017 To Dec-2018</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Springboot, MongoDB
 					</p>
 					<div class="ml-4">
@@ -281,14 +305,19 @@
 						</ul>
 					</div>
 				</li>
-				<li class="ms-6 mb-10">
+				<li
+					class="ms-6 mb-3 rounded-2xl bg-white/50 px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
-					<h3 class="text-2xl leading-tight font-medium">
-						TCS (Projects and Development India Ltd.) (Aug-2016 To Aug-2017)
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Assistant System Engineer | TCS <span class="font-normal italic"
+							>(Projects and Development India Ltd.)</span
+						>
 					</h3>
-					<p class="mb-1 text-xl">
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Aug-2016 To Aug-2017</p>
+					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Java, Documentum
 					</p>
 					<div class="ml-4">
@@ -341,7 +370,7 @@
 				<span class="group">
 					<a
 						href="https://www.linkedin.com/in/mohd-fahad-123205101/"
-						class="inline-block p-2 group-hover:text-twitter"
+						class="group-hover:text-twitter inline-block p-2"
 						aria-label="LinkedIn"
 						referrerpolicy="no-referrer"
 						target="_blank"
@@ -354,7 +383,7 @@
 				<span class="group">
 					<a
 						href="https://instagram.com/fahad_clicks_"
-						class="inline-block p-2 group-hover:text-instagram"
+						class="group-hover:text-instagram inline-block p-2"
 						aria-label="Instagram"
 						referrerpolicy="no-referrer"
 						target="_blank"

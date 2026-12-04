@@ -41,6 +41,12 @@
 		animation: rotate-three 1.5s linear infinite;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.loader {
+			display: none;
+		}
+	}
+
 	@keyframes rotate-one {
 		0% {
 			transform: rotateX(35deg) rotateY(-45deg) rotateZ(0deg);

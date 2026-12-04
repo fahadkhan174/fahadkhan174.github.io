@@ -1,9 +1,67 @@
-<script>
+<script lang="ts">
 	import CogLoader from '@/lib/components/CogLoader.svelte';
 	import Envelope from '@/lib/components/Envelope.svelte';
 	import Github from '@/lib/components/Github.svelte';
 	import Instagram from '@/lib/components/Instagram.svelte';
 	import LinkedIn from '@/lib/components/LinkedIn.svelte';
+
+	// Each skill jumps to the first experience card that mentions it (JavaScript has no
+	// exact match, so it goes to the NodeJS card).
+	// `match` finds the text to blink inside that card.
+	const heroSkills = [
+		{ name: 'Java', href: '#exp-ibm-italy', match: /\bjava\b/i },
+		{ name: 'SpringBoot', href: '#exp-ibm-italy', match: /spring\s?boot/i },
+		{ name: 'JavaScript', href: '#exp-ibm-italy', match: /node(js)?\b/i },
+		{ name: 'ReactJS', href: '#exp-tcs-microsoft', match: /reactjs/i }
+	];
+
+	let blinkTimers: ReturnType<typeof setTimeout>[] = [];
+
+	function findText(root: Element | null, re: RegExp) {
+		if (!root) return;
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		for (let node; (node = walker.nextNode()); ) {
+			const m = re.exec(node.nodeValue ?? '');
+			if (!m) continue;
+			const range = new Range();
+			range.setStart(node, m.index);
+			range.setEnd(node, m.index + m[0].length);
+			return range;
+		}
+	}
+
+	// Once the scroll has settled, flash the matching text twice (on, off, on, off).
+	function blinkMatch(skill: (typeof heroSkills)[number]) {
+		if (!('highlights' in CSS) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const card = document.querySelector(skill.href);
+		const range = findText(card, skill.match);
+		if (!card || !range) return;
+		blinkTimers.forEach(clearTimeout);
+		CSS.highlights.delete('skill-blink');
+
+		let started = false;
+		const start = () => {
+			if (started) return;
+			started = true;
+			removeEventListener('scrollend', start);
+			const highlight = new Highlight(range);
+			blinkTimers = [0, 250, 500, 750].map((ms, i) =>
+				setTimeout(() => {
+					if (i % 2 === 0) CSS.highlights.set('skill-blink', highlight);
+					else CSS.highlights.delete('skill-blink');
+				}, ms)
+			);
+		};
+		// Where the page will come to rest: the card's top edge at its scroll margin, within the page.
+		const margin = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+		const maxY = document.documentElement.scrollHeight - innerHeight;
+		const endY = Math.min(Math.max(scrollY + card.getBoundingClientRect().top - margin, 0), maxY);
+		if (Math.abs(endY - scrollY) < 1) return start(); // already in place: no scroll, no scrollend
+
+		addEventListener('scrollend', start);
+		// shortcut: browsers without scrollend blink after this delay, not at the exact stop.
+		setTimeout(start, 4000);
+	}
 </script>
 
 <svelte:head>
@@ -37,11 +95,14 @@
 				Currently working with <span class="font-bold">IBM⚡</span>
 			</p>
 			<ul class="mb-8 flex flex-wrap gap-2" aria-label="Top skills">
-				{#each ['Java', 'SpringBoot', 'JavaScript', 'ReactJS'] as skill (skill)}
-					<li
-						class="cursor-default rounded-full border border-current/25 px-4 py-1.5 text-sm sm:text-base dark:border-gray-600"
-					>
-						{skill}
+				{#each heroSkills as skill (skill.name)}
+					<li>
+						<a
+							href={skill.href}
+							onclick={() => blinkMatch(skill)}
+							class="bg-surface text-ink hover:bg-ink/10 inline-flex min-h-11 items-center rounded-full px-4 text-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-0 sm:text-base dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
+							>{skill.name}</a
+						>
 					</li>
 				{/each}
 			</ul>
@@ -123,7 +184,8 @@
 		<div>
 			<ol class="relative border-s dark:border-gray-700 dark:text-white">
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-ibm-italy"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-fuchsia-500">•</span>
@@ -208,7 +270,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-tcs-microsoft"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>

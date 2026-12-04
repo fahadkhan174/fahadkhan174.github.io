@@ -8,7 +8,9 @@
 	import { buildMatcher, firstMatchingIndex } from '@/lib/skillMatch';
 
 	// Each hero skill jumps to the first experience card that mentions it or a related term
-	// (see skillMatch.ts), and flashes every related word in that card.
+	// (see skillMatch.ts), and flashes every related word in that card. Cards are read from the
+	// page in order, so list new roles at the top (newest first) and they are matched first;
+	// no ids or extra classes are needed on a card.
 	const heroSkills = ['Java', 'SpringBoot', 'JavaScript', 'ReactJS'];
 
 	let blinkTimers: ReturnType<typeof setTimeout>[] = [];
@@ -43,7 +45,7 @@
 		if (i < 0) return; // no related text anywhere: leave the link's default behaviour alone
 		const card = all[i];
 		event.preventDefault();
-		pushState(`#${card.id}`, {});
+		pushState('#experience', {});
 		card.scrollIntoView({
 			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 		});
@@ -200,10 +202,56 @@
 	<section id="experience" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
 		<h2 class="mb-4 text-2xl underline sm:text-4xl">Experience</h2>
 		<div>
-			<ol class="relative border-s dark:border-gray-700 dark:text-white">
+			<ol class="relative border-s *:scroll-mt-20 dark:border-gray-700 dark:text-white">
 				<li
-					id="exp-ibm-italy"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+				>
+					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
+						<span class="text-4xl text-fuchsia-500">•</span>
+					</span>
+					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
+						Application Developer | IBM <span class="font-normal italic">(Union Bank of India)</span
+						>
+					</h3>
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Mar-2026 To Present</p>
+					<p class="mb-1 text-base sm:text-xl">
+						<span class="font-bold italic">Tech:</span> Java, Springboot, Cassandra, Redis, Apache POI
+					</p>
+					<div class="ml-4">
+						<ul class="flex list-disc flex-col gap-1">
+							<li>
+								Designed and implemented the <span class="font-bold">QR Login</span> APIs end to end.
+							</li>
+							<li>
+								Owned the <span class="font-bold">InstaOD</span> stabilization for several months: repeated
+								API debugging, payload clarification and troubleshooting with the frontend and testing
+								teams.
+							</li>
+							<li>
+								Gave a <span class="font-bold">reverse KT</span> on InstaOD to the entire team, sharing
+								the backend low-level design.
+							</li>
+							<li>
+								Implemented the <span class="font-bold">Mandate</span> flow BFF and BIZ APIs, with a
+								consistent error response format, and integrated them for mobile as well.
+							</li>
+							<li>
+								Implemented the redirect APIs for the <span class="font-bold">FISDOM</span> partner SSO
+								integration and coordinated with the FISDOM team on open issues.
+							</li>
+							<li>
+								Extended the <span class="font-bold">Document Generator</span> from PDF to DOCX, XLSX
+								and CSV, with v2 APIs and CMS-based templates.
+							</li>
+							<li>
+								Added <span class="font-bold">Channel ID</span> to the ASBA/IPO, Lending LAD and BBPS
+								flows across the BFF, BIZ and command services, and fixed the FASTag failure.
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-fuchsia-500">•</span>
@@ -211,7 +259,7 @@
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(IBM Italy)</span>
 					</h3>
-					<p class="mb-1 text-sm opacity-70 sm:text-base">Nov-2023 To Present</p>
+					<p class="mb-1 text-sm opacity-70 sm:text-base">Nov-2023 To Dec-2025</p>
 					<p class="mb-1 text-base sm:text-xl">
 						<span class="font-bold italic">Tech:</span> Springboot, Cloudant, IBM DB2, Node, Apache POI,
 						IBM COS SDK
@@ -251,8 +299,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-ibm-amex"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -289,8 +336,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-tcs-microsoft"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -319,8 +365,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-tcs-motorola"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -347,8 +392,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-tcs-rbs"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -374,8 +418,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-tcs-astellas"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -398,8 +441,7 @@
 					</div>
 				</li>
 				<li
-					id="exp-tcs-pdil"
-					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>

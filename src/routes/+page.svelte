@@ -160,6 +160,7 @@
 						<li>MySQL</li>
 						<li>Couchbase</li>
 						<li>IBM Cloudant</li>
+						<li>Cassandra</li>
 					</ul>
 				</div>
 			</div>
@@ -179,7 +180,7 @@
 					<ul class="ml-4 list-disc">
 						<li>Maven, Gradle</li>
 						<li>Servlet, JSP’s</li>
-						<li>Apache POI, AWS S3</li>
+						<li>Apache POI, AWS S3, Redis</li>
 						<li>Github Actions *</li>
 					</ul>
 				</div>
@@ -220,16 +221,16 @@
 					<div class="ml-4">
 						<ul class="flex list-disc flex-col gap-1">
 							<li>
+								<span class="font-bold">DEMAT</span> services design and implementation including CRUD,
+								integration to 3rd party providers and notifications.
+							</li>
+							<li>
 								Designed and implemented the <span class="font-bold">QR Login</span> APIs end to end.
 							</li>
 							<li>
 								Owned the <span class="font-bold">InstaOD</span> stabilization for several months: repeated
 								API debugging, payload clarification and troubleshooting with the frontend and testing
 								teams.
-							</li>
-							<li>
-								Gave a <span class="font-bold">reverse KT</span> on InstaOD to the entire team, sharing
-								the backend low-level design.
 							</li>
 							<li>
 								Implemented the <span class="font-bold">Mandate</span> flow BFF and BIZ APIs, with a

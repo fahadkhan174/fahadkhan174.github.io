@@ -4,38 +4,56 @@
 	import Github from '@/lib/components/Github.svelte';
 	import Instagram from '@/lib/components/Instagram.svelte';
 	import LinkedIn from '@/lib/components/LinkedIn.svelte';
+	import { pushState } from '$app/navigation';
+	import { buildMatcher, firstMatchingIndex } from '@/lib/skillMatch';
 
-	// Each skill jumps to the first experience card that mentions it (JavaScript has no
-	// exact match, so it goes to the NodeJS card).
-	// `match` finds the text to blink inside that card.
-	const heroSkills = [
-		{ name: 'Java', href: '#exp-ibm-italy', match: /\bjava\b/i },
-		{ name: 'SpringBoot', href: '#exp-ibm-italy', match: /spring\s?boot/i },
-		{ name: 'JavaScript', href: '#exp-ibm-italy', match: /node(js)?\b/i },
-		{ name: 'ReactJS', href: '#exp-tcs-microsoft', match: /reactjs/i }
-	];
+	// Each hero skill jumps to the first experience card that mentions it or a related term
+	// (see skillMatch.ts), and flashes every related word in that card.
+	const heroSkills = ['Java', 'SpringBoot', 'JavaScript', 'ReactJS'];
 
 	let blinkTimers: ReturnType<typeof setTimeout>[] = [];
 
-	function findText(root: Element | null, re: RegExp) {
-		if (!root) return;
-		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-		for (let node; (node = walker.nextNode()); ) {
-			const m = re.exec(node.nodeValue ?? '');
-			if (!m) continue;
-			const range = new Range();
-			range.setStart(node, m.index);
-			range.setEnd(node, m.index + m[0].length);
-			return range;
-		}
+	function cards() {
+		return [...document.querySelectorAll<HTMLElement>('#experience ol > li')];
 	}
 
-	// Once the scroll has settled, flash the matching text twice (on, off, on, off).
-	function blinkMatch(skill: (typeof heroSkills)[number]) {
+	function findRanges(root: Element, re: RegExp) {
+		const ranges: Range[] = [];
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		for (let node; (node = walker.nextNode()); ) {
+			for (const m of (node.nodeValue ?? '').matchAll(re)) {
+				const range = new Range();
+				range.setStart(node, m.index);
+				range.setEnd(node, m.index + m[0].length);
+				ranges.push(range);
+			}
+		}
+		return ranges;
+	}
+
+	// Scroll to the first card that matches, then flash its matches twice (on, off, on, off)
+	// once the scroll has settled.
+	function goToSkill(event: MouseEvent, skill: string) {
+		const matcher = buildMatcher(skill);
+		const all = cards();
+		const i = firstMatchingIndex(
+			all.map((c) => c.textContent ?? ''),
+			matcher
+		);
+		if (i < 0) return; // no related text anywhere: leave the link's default behaviour alone
+		const card = all[i];
+		event.preventDefault();
+		pushState(`#${card.id}`, {});
+		card.scrollIntoView({
+			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+		});
+		blink(card, matcher);
+	}
+
+	function blink(card: HTMLElement, matcher: RegExp) {
 		if (!('highlights' in CSS) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const card = document.querySelector(skill.href);
-		const range = findText(card, skill.match);
-		if (!card || !range) return;
+		const ranges = findRanges(card, matcher);
+		if (!ranges.length) return;
 		blinkTimers.forEach(clearTimeout);
 		CSS.highlights.delete('skill-blink');
 
@@ -44,10 +62,10 @@
 			if (started) return;
 			started = true;
 			removeEventListener('scrollend', start);
-			const highlight = new Highlight(range);
-			blinkTimers = [0, 250, 500, 750].map((ms, i) =>
+			const highlight = new Highlight(...ranges);
+			blinkTimers = [0, 250, 500, 750].map((ms, n) =>
 				setTimeout(() => {
-					if (i % 2 === 0) CSS.highlights.set('skill-blink', highlight);
+					if (n % 2 === 0) CSS.highlights.set('skill-blink', highlight);
 					else CSS.highlights.delete('skill-blink');
 				}, ms)
 			);
@@ -95,13 +113,13 @@
 				Currently working with <span class="font-bold">IBM⚡</span>
 			</p>
 			<ul class="mb-8 flex flex-wrap gap-2" aria-label="Top skills">
-				{#each heroSkills as skill (skill.name)}
+				{#each heroSkills as skill (skill)}
 					<li>
 						<a
-							href={skill.href}
-							onclick={() => blinkMatch(skill)}
+							href="#experience"
+							onclick={(e) => goToSkill(e, skill)}
 							class="bg-surface text-ink hover:bg-ink/10 inline-flex min-h-11 items-center rounded-full px-4 text-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-0 sm:text-base dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
-							>{skill.name}</a
+							>{skill}</a
 						>
 					</li>
 				{/each}
@@ -233,7 +251,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-ibm-amex"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -300,7 +319,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-tcs-motorola"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -327,7 +347,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-tcs-rbs"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -353,7 +374,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-tcs-astellas"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -376,7 +398,8 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					id="exp-tcs-pdil"
+					class="bg-surface ms-6 mb-3 scroll-mt-20 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>

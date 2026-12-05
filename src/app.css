@@ -16,6 +16,22 @@
 	--color-loader: #efeffa;
 }
 
+/* Cards need bg step + border + shadow to stay visible in both themes. */
+:root {
+	--line: rgb(31 48 56 / 0.1);
+	--card-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--line: rgb(255 255 255 / 0.08);
+		--card-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+	}
+}
+@utility card {
+	border: 1px solid var(--line);
+	box-shadow: var(--card-shadow);
+}
+
 /* Flashed twice on the matching text after a hero skill link scrolls to its card. */
 ::highlight(skill-blink) {
 	background-color: #fde68a;

@@ -92,15 +92,15 @@
 	/>
 </svelte:head>
 
-<div class="bg-background text-ink dark:bg-gray-900 dark:text-white">
+<div class="bg-background text-ink dark:bg-gray-900 dark:text-[#f5f5f7]">
 	<nav
 		id="nav"
-		class="bg-background fixed top-0 z-10 flex w-full items-center justify-center gap-8 p-4 sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900"
+		class="bg-background/80 fixed top-0 z-10 flex w-full items-center justify-center gap-8 border-b border-(--line) p-4 backdrop-blur-md sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900/80"
 	>
-		<a href="#about" class="hover:underline">About</a>
-		<a href="#skills" class="hover:underline">Skills</a>
-		<a href="#experience" class="hover:underline">Experience</a>
-		<a href="#contacts" class="hover:underline">Contacts</a>
+		<a href="#about" class="transition-opacity hover:opacity-60">About</a>
+		<a href="#skills" class="transition-opacity hover:opacity-60">Skills</a>
+		<a href="#experience" class="transition-opacity hover:opacity-60">Experience</a>
+		<a href="#contacts" class="transition-opacity hover:opacity-60">Contacts</a>
 	</nav>
 
 	<section id="about" class="flex h-screen w-full flex-col justify-center p-4 md:px-36">
@@ -131,9 +131,9 @@
 
 	<!-- Skills -->
 	<section id="skills" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
-		<h2 class="mb-4 text-2xl underline sm:text-4xl">Skills</h2>
+		<h2 class="mb-4 text-2xl font-semibold tracking-tight sm:text-4xl">Skills</h2>
 		<div class="flex flex-wrap gap-3">
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Languages</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -142,7 +142,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Frameworks</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -152,7 +152,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Databases</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -164,7 +164,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Client Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -174,7 +174,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Server Side Tech.</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -185,7 +185,7 @@
 					</ul>
 				</div>
 			</div>
-			<div class="bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
+			<div class="card bg-surface min-w-2/5 flex-auto rounded-xl p-4 md:min-w-1/4 dark:bg-gray-800">
 				<div class="mb-4 text-xl">Tools & Agents</div>
 				<div>
 					<ul class="ml-4 list-disc">
@@ -201,14 +201,14 @@
 
 	<!-- Experience -->
 	<section id="experience" class="mb-4 flex w-full flex-col gap-4 p-4 pt-16 md:px-36">
-		<h2 class="mb-4 text-2xl underline sm:text-4xl">Experience</h2>
+		<h2 class="mb-4 text-2xl font-semibold tracking-tight sm:text-4xl">Experience</h2>
 		<div>
-			<ol class="relative border-s *:scroll-mt-20 dark:border-gray-700 dark:text-white">
+			<ol class="relative border-s border-(--line) *:scroll-mt-20">
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-fuchsia-500">•</span>
+						<span class="text-accent text-4xl dark:text-teal-400">•</span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(Union Bank of India)</span
@@ -252,10 +252,10 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-fuchsia-500">•</span>
+						<span class="text-accent text-4xl dark:text-teal-400">•</span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(IBM Italy)</span>
@@ -300,7 +300,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -337,7 +337,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -366,7 +366,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -393,7 +393,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -419,7 +419,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -442,7 +442,7 @@
 					</div>
 				</li>
 				<li
-					class="bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
+					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
 						<span class="text-4xl text-black dark:text-white">•</span>
@@ -475,7 +475,7 @@
 
 	<!-- Contacts -->
 	<section id="contacts" class="flex h-50 w-full flex-col gap-4 p-4 md:px-36">
-		<h2 class="mb-4 text-2xl underline sm:text-4xl">Contacts</h2>
+		<h2 class="mb-4 text-2xl font-semibold tracking-tight sm:text-4xl">Contacts</h2>
 		<div class="flex flex-wrap gap-3">
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
 				<span class="group">

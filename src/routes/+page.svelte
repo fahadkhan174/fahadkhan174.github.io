@@ -208,7 +208,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-fuchsia-500">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-fuchsia-500"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(Union Bank of India)</span
@@ -255,7 +255,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(IBM Italy)</span>
@@ -303,7 +303,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(AMEX)</span>
@@ -340,7 +340,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						IT Analyst | TCS <span class="font-normal italic">(Microsoft)</span>
@@ -369,7 +369,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						IT Analyst | TCS <span class="font-normal italic">(Motorola Solutions Enterprise)</span>
@@ -396,7 +396,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Systems Engineer | TCS <span class="font-normal italic">(Royal Bank of Scotland)</span>
@@ -422,7 +422,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Systems Engineer | TCS <span class="font-normal italic">(Astellas Pharma)</span>
@@ -445,7 +445,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-4xl text-black dark:text-white">•</span>
+						<span class="h-2.5 w-2.5 rounded-full bg-black dark:bg-white"></span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Assistant System Engineer | TCS <span class="font-normal italic"

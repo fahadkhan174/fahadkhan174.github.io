@@ -92,7 +92,7 @@
 	/>
 </svelte:head>
 
-<div class="bg-background text-ink dark:bg-gray-900 dark:text-[#f5f5f7]">
+<main class="bg-background text-ink dark:bg-gray-900 dark:text-[#f5f5f7]">
 	<nav
 		id="nav"
 		class="bg-background/80 fixed top-0 z-10 flex w-full items-center justify-center gap-8 border-b border-(--line) p-4 backdrop-blur-md sm:justify-end sm:px-36 sm:text-xl dark:bg-gray-900/80"
@@ -535,4 +535,4 @@
 	<div class="hidden h-50 w-full flex-col gap-4 p-4 md:px-36 lg:flex">
 		<CogLoader />
 	</div>
-</div>
+</main>

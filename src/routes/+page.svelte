@@ -103,7 +103,7 @@
 		<a href="#contacts" class="transition-opacity hover:opacity-60">Contacts</a>
 	</nav>
 
-	<section id="about" class="flex h-screen w-full flex-col justify-center p-4 md:px-36">
+	<section id="about" class="flex min-h-screen w-full flex-col justify-center p-4 md:px-36">
 		<div class="max-w-3xl">
 			<h1 class="mb-4 text-5xl leading-[1.02] font-medium tracking-tight sm:text-7xl">
 				Hi, I'm Fahad.
@@ -208,7 +208,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-accent text-4xl dark:text-teal-400">•</span>
+						<span class="text-4xl text-fuchsia-500">•</span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(Union Bank of India)</span
@@ -255,7 +255,7 @@
 					class="card bg-surface ms-6 mb-3 rounded-2xl px-4 py-3 leading-relaxed sm:px-5 sm:py-4 dark:bg-gray-800"
 				>
 					<span class="absolute -start-4 flex h-8 w-8 items-center justify-center">
-						<span class="text-accent text-4xl dark:text-teal-400">•</span>
+						<span class="text-4xl text-black dark:text-white">•</span>
 					</span>
 					<h3 class="text-lg leading-tight font-medium sm:text-2xl">
 						Application Developer | IBM <span class="font-normal italic">(IBM Italy)</span>
@@ -474,14 +474,14 @@
 	</section>
 
 	<!-- Contacts -->
-	<section id="contacts" class="flex h-50 w-full flex-col gap-4 p-4 md:px-36">
+	<section id="contacts" class="flex min-h-50 w-full flex-col gap-4 p-4 md:px-36">
 		<h2 class="mb-4 text-2xl font-semibold tracking-tight sm:text-4xl">Contacts</h2>
 		<div class="flex flex-wrap gap-3">
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span class="group">
+				<span>
 					<a
 						href="mailto:fahadkhan174@gmail.com"
-						class="inline-block p-2 group-hover:text-blue-500"
+						class="inline-block p-2 transition-colors hover:text-blue-500"
 						aria-label="Email"
 						referrerpolicy="no-referrer"
 					>
@@ -490,10 +490,10 @@
 				</span>
 			</div>
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span class="group">
+				<span>
 					<a
 						href="https://github.com/fahadkhan174"
-						class="inline-block p-2 group-hover:text-gray-500"
+						class="inline-block p-2 transition-colors hover:text-gray-500"
 						aria-label="GitHub"
 						referrerpolicy="no-referrer"
 						target="_blank"
@@ -503,10 +503,10 @@
 				</span>
 			</div>
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span class="group">
+				<span>
 					<a
 						href="https://www.linkedin.com/in/mohd-fahad-123205101/"
-						class="group-hover:text-twitter inline-block p-2"
+						class="inline-block p-2 transition-colors hover:text-[#0a66c2]"
 						aria-label="LinkedIn"
 						referrerpolicy="no-referrer"
 						target="_blank"
@@ -516,10 +516,10 @@
 				</span>
 			</div>
 			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span class="group">
+				<span>
 					<a
 						href="https://instagram.com/fahad_clicks_"
-						class="group-hover:text-instagram inline-block p-2"
+						class="inline-block p-2 transition-colors hover:text-[#d62976]"
 						aria-label="Instagram"
 						referrerpolicy="no-referrer"
 						target="_blank"

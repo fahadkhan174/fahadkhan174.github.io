@@ -105,7 +105,7 @@
 
 	<section id="about" class="flex min-h-screen w-full flex-col justify-center p-4 md:px-36">
 		<div class="max-w-3xl">
-			<h1 class="mb-4 text-5xl leading-[1.02] font-medium tracking-tight sm:text-7xl">
+			<h1 class="mb-4 -ml-[0.06em] text-5xl leading-[1.02] font-medium tracking-tight sm:text-7xl">
 				Hi, I'm Fahad.
 			</h1>
 			<p class="max-w-2xl text-lg sm:text-2xl">

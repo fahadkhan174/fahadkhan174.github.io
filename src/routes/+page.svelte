@@ -1,10 +1,10 @@
 <script lang="ts">
+	import { pushState } from '$app/navigation';
 	import CogLoader from '@/lib/components/CogLoader.svelte';
 	import Envelope from '@/lib/components/Envelope.svelte';
 	import Github from '@/lib/components/Github.svelte';
 	import Instagram from '@/lib/components/Instagram.svelte';
 	import LinkedIn from '@/lib/components/LinkedIn.svelte';
-	import { pushState } from '$app/navigation';
 	import { buildMatcher, firstMatchingIndex } from '@/lib/skillMatch';
 
 	// Each hero skill jumps to the first experience card that mentions it or a related term
@@ -88,8 +88,14 @@
 	<title>Fahad | Full Stack Engineer</title>
 	<meta
 		name="description"
-		content="Fahad, Full Stack Engineer at IBM building user-centric products with Java, Spring Boot, JavaScript and React."
+		content="Fahad is a Full Stack Engineer at IBM building enterprise products with Java, Spring Boot, JavaScript, and React."
 	/>
+	<meta property="og:title" content="Fahad | Full Stack Engineer" />
+	<meta
+		property="og:description"
+		content="Full Stack Engineer building enterprise products with Java, Spring Boot, JavaScript, and React."
+	/>
+	<meta property="og:type" content="website" />
 </svelte:head>
 
 <main class="bg-background text-ink dark:bg-gray-900 dark:text-[#f5f5f7]">
@@ -109,7 +115,7 @@
 				Hi, I'm Fahad.
 			</h1>
 			<p class="max-w-2xl text-lg sm:text-2xl">
-				Full Stack Engineer who develops user centric products.
+				<span class="text-(--color-accent)">Full Stack Engineer</span> who develops user centric products.
 			</p>
 			<p class="mb-6 max-w-xl text-lg sm:text-2xl dark:text-gray-300">
 				Currently working with <span class="font-bold">IBM⚡</span>
@@ -474,60 +480,49 @@
 	</section>
 
 	<!-- Contacts -->
-	<section id="contacts" class="flex min-h-50 w-full flex-col gap-4 p-4 md:px-36">
-		<h2 class="mb-4 text-2xl font-semibold tracking-tight sm:text-4xl">Contacts</h2>
-		<div class="flex flex-wrap gap-3">
-			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span>
-					<a
-						href="mailto:fahadkhan174@gmail.com"
-						class="inline-block p-2 transition-colors hover:text-blue-500"
-						aria-label="Email"
-						referrerpolicy="no-referrer"
-					>
-						<Envelope classes="h-10 w-10 inline fill-current" />
-					</a>
-				</span>
-			</div>
-			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span>
-					<a
-						href="https://github.com/fahadkhan174"
-						class="inline-block p-2 transition-colors hover:text-gray-500"
-						aria-label="GitHub"
-						referrerpolicy="no-referrer"
-						target="_blank"
-					>
-						<Github classes="h-10 w-10 inline fill-current" />
-					</a>
-				</span>
-			</div>
-			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span>
-					<a
-						href="https://www.linkedin.com/in/mohd-fahad-123205101/"
-						class="inline-block p-2 transition-colors hover:text-[#0a66c2]"
-						aria-label="LinkedIn"
-						referrerpolicy="no-referrer"
-						target="_blank"
-					>
-						<LinkedIn classes="h-10 w-10 inline fill-current" />
-					</a>
-				</span>
-			</div>
-			<div class="w-1/5 flex-auto rounded p-2 text-center text-xl sm:text-2xl">
-				<span>
-					<a
-						href="https://instagram.com/fahad_clicks_"
-						class="inline-block p-2 transition-colors hover:text-[#d62976]"
-						aria-label="Instagram"
-						referrerpolicy="no-referrer"
-						target="_blank"
-					>
-						<Instagram classes="h-10 w-10 inline fill-current" />
-					</a>
-				</span>
-			</div>
+	<section
+		id="contacts"
+		aria-labelledby="contact-heading"
+		class="flex min-h-50 w-full scroll-mt-24 flex-col gap-4 p-4 pt-16 pb-12 md:px-36"
+	>
+		<div class="max-w-3xl">
+			<h2 id="contact-heading" class="text-2xl font-semibold tracking-tight sm:text-4xl">
+				Let’s Connect
+			</h2>
+			<p class="mt-2 text-lg dark:text-gray-300">
+				Have an opportunity or a technical problem to discuss? I’d be glad to hear from you.
+			</p>
+		</div>
+		<div class="flex flex-wrap items-center gap-3">
+			<a
+				href="mailto:fahadkhan174@gmail.com"
+				class="inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-5 font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#095963] active:translate-y-0"
+				>Email &nbsp <Envelope classes="h-6 w-6 fill-current" />
+			</a>
+			<a
+				href="https://github.com/fahadkhan174"
+				target="_blank"
+				rel="noreferrer"
+				aria-label="GitHub (opens in a new tab)"
+				class="bg-surface inline-flex min-h-11 items-center rounded-full p-3 transition-[background-color,color] hover:bg-gray-200 hover:text-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700"
+				><Github classes="h-6 w-6 fill-current" /></a
+			>
+			<a
+				href="https://www.linkedin.com/in/mohd-fahad-123205101/"
+				target="_blank"
+				rel="noreferrer"
+				aria-label="LinkedIn (opens in a new tab)"
+				class="bg-surface inline-flex min-h-11 items-center rounded-full p-3 transition-[background-color,color] hover:bg-gray-200 hover:text-[#0a66c2] dark:bg-gray-800 dark:hover:bg-gray-700"
+				><LinkedIn classes="h-6 w-6 fill-current" /></a
+			>
+			<a
+				href="https://instagram.com/fahad_clicks_"
+				target="_blank"
+				rel="noreferrer"
+				aria-label="Instagram (opens in a new tab)"
+				class="bg-surface inline-flex min-h-11 items-center rounded-full p-3 transition-[background-color,color] hover:bg-gray-200 hover:text-[#d62976] dark:bg-gray-800 dark:hover:bg-gray-700"
+				><Instagram classes="h-6 w-6 fill-current" /></a
+			>
 		</div>
 	</section>
 

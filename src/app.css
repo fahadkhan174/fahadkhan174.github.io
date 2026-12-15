@@ -18,12 +18,37 @@
 	--line: rgb(31 48 56 / 0.1);
 	--card-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
+
+html {
+	color-scheme: light dark;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: rgb(13 116 128 / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
 @media (prefers-color-scheme: dark) {
 	:root {
 		--line: rgb(255 255 255 / 0.08);
 		--card-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
 	}
 }
+
 @utility card {
 	border: 1px solid var(--line);
 	box-shadow: var(--card-shadow);
@@ -33,4 +58,11 @@
 ::highlight(skill-blink) {
 	background-color: #fde68a;
 	color: #1f3038;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
 }

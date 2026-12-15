@@ -501,9 +501,8 @@
 		<div class="flex flex-wrap items-center gap-3">
 			<a
 				href="mailto:fahadkhan174@gmail.com"
-				aria-label="Email"
-				class="bg-surface inline-flex min-h-11 items-center rounded-full p-3 transition-[background-color,color] hover:bg-gray-200 hover:text-blue-500 dark:bg-gray-800 dark:hover:bg-gray-700"
-				><Envelope classes="h-6 w-6 fill-current" />
+				class="inline-flex min-h-11 items-center gap-2 rounded-full bg-(--color-accent) px-5 font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#095963] active:translate-y-0"
+				>Email <Envelope classes="h-6 w-6 fill-current" />
 			</a>
 			<a
 				href="https://github.com/fahadkhan174"
